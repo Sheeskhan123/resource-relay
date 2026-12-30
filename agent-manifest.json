@@ -1,0 +1,80 @@
+{
+  "brand": "ResourceRelay",
+  "networks": [
+    {
+      "name": "resource_relay",
+      "front_man": "resource_relay",
+      "hocon": "./resource_relay.network.json",
+      "description": "ResourceRelay coordinates student equipment, study-space and open learning resource agents within a time and PKR budget.",
+      "tags": [
+        "education",
+        "resource-discovery"
+      ],
+      "sample_queries": [
+        "I need to practice coding for 3 hours with 200 PKR and step-free access. Find equipment, a study space and learning resources.",
+        "I have 90 minutes and no money for mathematics. What can I use?",
+        "Can you actually reserve a room for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://sheeskhan123.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the named partner origins may be contacted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "resource_relay",
+    "front_man": "resource_relay",
+    "available": false,
+    "reason": "Static browser network; no hosted MCP facade."
+  },
+  "theme": {
+    "primary": "#285bcb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "resource_relay",
+        "front_man": "resource_relay",
+        "aliases": [
+          "resource_relay",
+          "resource_relay"
+        ],
+        "url": "resource_relay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_brief",
+      "check_plan",
+      "compare_plans",
+      "recover_plan"
+    ]
+  }
+}
