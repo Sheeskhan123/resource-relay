@@ -31,15 +31,27 @@ jobs:
           unzip -q ResourceRelay-Public-Source.zip -d published
           test -f published/site/index.html
           test -f published/site/agent-manifest.json
-          test -f published/site/.well-known/nsdeploy.json
-          test -f published/site/peers/gear/agent-manifest.json
-          test -f published/site/peers/spaces/agent-manifest.json
-          test -f published/site/peers/learn/agent-manifest.json
+          for subpath in . peers/gear peers/spaces peers/learn; do
+            test -f "published/site/$subpath/agent-manifest.json"
+            test -f "published/site/$subpath/.well-known/nsdeploy.json"
+            test -f "published/site/$subpath/.well-known/nsdeploy-agent.json"
+          done
+      - name: Archive static site including agent discovery files
+        run: |
+          tar --dereference --hard-dereference --exclude=.git --exclude=.github -C published/site -cf "$RUNNER_TEMP/artifact.tar" .
+          for subpath in . peers/gear peers/spaces peers/learn; do
+            prefix="${subpath#./}"
+            if [ "$prefix" = . ]; then prefix=""; else prefix="$prefix/"; fi
+            tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx "./${prefix}.well-known/nsdeploy.json"
+            tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx "./${prefix}.well-known/nsdeploy-agent.json"
+          done
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          path: published/site
-          include-hidden-files: true
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
