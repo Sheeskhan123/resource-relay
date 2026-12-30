@@ -1,0 +1,45 @@
+name: Deploy ResourceRelay to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: resource-relay-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@v6
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Extract static site
+        run: |
+          mkdir -p published
+          unzip -q ResourceRelay-Public-Source.zip -d published
+          test -f published/site/index.html
+          test -f published/site/agent-manifest.json
+          test -f published/site/.well-known/nsdeploy.json
+          test -f published/site/peers/gear/agent-manifest.json
+          test -f published/site/peers/spaces/agent-manifest.json
+          test -f published/site/peers/learn/agent-manifest.json
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: published/site
+          include-hidden-files: true
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
