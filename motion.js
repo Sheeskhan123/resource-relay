@@ -105,5 +105,32 @@ function onTrace({detail:t}){
 }
 window.addEventListener('relay-ready',e=>e.detail?.trace?.addEventListener('event',onTrace));
 // Read-only test state for verifying real motion rather than a screenshot.
+// Animation on true rendered state changes only; never adds data or simulates model activity.
+const resultRows=['plans','timeline','execution-log','lab-ranked','comparison','lab-distribution','recovery-results','atlas-map','atlas-result','evidence-result','ledger-events','session-checklist','pathway-blocks','directory-list','network-nodes','artifact-cards','saved-list','live-log'];
+const resultValues=['total-cost','total-time','coverage','capacity-label','lab-feasible','lab-evaluated','lab-eligible','atlas-count','atlas-base-count','atlas-max','session-percent','session-done','session-time','session-cost','path-total','path-free','path-count','request-selected','request-status','favorite-count','trace-state','trace-llm','trace-peer','trace-tool','trace-issue','ledger-remote','ledger-tools','ledger-errors'];
+function restartEffect(n,cls,delay=0){
+ if(!n||!enabled||!n.closest('.view:not([hidden])')||!n.isConnected)return;
+ n.classList.remove(cls);n.style.setProperty('--result-delay',delay+'ms');
+ // Read the element's box after changing its animation class so repeated results replay.
+ void n.offsetWidth;n.classList.add(cls);
+}
+for(const id of resultRows){
+ const box=el(id);if(!box)continue;
+ new MutationObserver((changes)=>{
+   if(!enabled||!box.closest('.view:not([hidden])'))return;
+   const items=[...box.children].filter(n=>n.nodeType===1);
+   // Actual cards/rows are staggered; existing elements keep their state.
+   const added=new Set(changes.flatMap(m=>[...m.addedNodes]).filter(n=>n.nodeType===1));
+   if(!added.size&&id!=='evidence-result')return;
+   if(items.length)items.slice(0,28).forEach((n,i)=>{if(added.has(n)||n.querySelector&&[...added].some(a=>n.contains(a)))restartEffect(n,'result-arrive',Math.min(i,7)*68)});
+   restartEffect(box,'result-update');
+ }).observe(box,{childList:true,subtree:true});
+}
+for(const id of resultValues){
+ const n=el(id);if(!n)continue;let old=n.textContent;
+ new MutationObserver(()=>{const now=n.textContent;if(now===old)return;old=now;restartEffect(n,'result-value');if(id==='request-status')restartEffect(el('request-draft'),'result-update')}).observe(n,{childList:true,characterData:true,subtree:true});
+}
+doc.addEventListener('click',e=>{const b=e.target.closest('.view button');if(!b||b.disabled||!enabled)return;restartEffect(b,'feature-interact')});
+doc.addEventListener('animationend',e=>{for(const cls of ['result-arrive','result-update','result-value','feature-interact'])if(e.target.classList?.contains(cls))e.target.classList.remove(cls)});
 window.ResourceRelayMotion={get enabled(){return enabled},get frame(){return frame},get time(){return timestamp},get nodePositions(){return nodes.map(n=>n.querySelector('.node-body').style.transform)}};
 })();

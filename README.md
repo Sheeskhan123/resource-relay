@@ -1,8 +1,8 @@
-# ResourceRelay v4.3 — Kinetic Topology Studio
+# ResourceRelay v4.4 — Kinetic Feature Studio
 
 **[Open the website](https://sheeskhan123.github.io/resource-relay/)** · [Download full source archive](https://github.com/Sheeskhan123/resource-relay/raw/main/ResourceRelay-Public-Source.zip)
 
-Built for the Open Agentic Web Challenge. ResourceRelay v4.3 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
+Built for the Open Agentic Web Challenge. ResourceRelay v4.4 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
 
 The GitHub Pages workflow extracts the `site/` directory from the source archive. This release is configured for distinct manifest paths on the same GitHub Pages origin. Public HTTPS availability, provider inference and the official Stage 1 conformance check must be verified after deployment. Local root and staged subpath integration tests used scripted model responses, never real provider calls.
 
@@ -92,3 +92,6 @@ Provider model catalog discovery now has a six-second deadline and visible check
 Mobile-first first-screen animated resource graph, independent SVG traveling traces and orbit satellites, higher amplitude floating cards, staged text and scroll reveals. Visual paths are topology illustrations, not fabricated requests. All 14 workspaces, model setup and public network artifacts remain unchanged. Reduced-motion follows OS preference, and no visible motion toggle is included.
 
 Versioned stylesheet and motion script URLs avoid stale cached visual assets after upgrades.
+
+## V4.4 Feature Motion
+All 13 non-overview workspaces now feature individual animated workflow illustrations (clearly labeled, not live agent claims), paired with genuine result-change transitions, plan and timeline cards, comparison/atlas cells, evidence receipts, directory filters, learning pathway blocks, inquiry drafts and live trace counters. The original overview keeps its kinetic network visualization. Animations are mobile-first and use the OS reduced-motion preference, without a visible toggle. Existing data, tools, provider configuration and network artifacts remain unmodified.
