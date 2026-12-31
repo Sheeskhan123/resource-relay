@@ -2,9 +2,8 @@
 (() => {
 const doc=document, el=id=>doc.getElementById(id);
 const root=doc.documentElement, motionPref=matchMedia('(prefers-reduced-motion: reduce)');
-let enabled=!motionPref.matches, explicit=false;
-try {const m=localStorage.getItem('rr-motion');if(m==='on'||m==='off'){enabled=m==='on';explicit=true}}catch{}
-const button=el('motion-toggle'), label=el('motion-label');
+// Always follow the device preference; ignore the obsolete local toggle preference.
+let enabled=!motionPref.matches;
 const hero=doc.querySelector('.hero-visual'), canvas=el('network-canvas'), ctx=canvas?.getContext('2d');
 const nodes=hero?[...hero.querySelectorAll('.node')]:[], core=hero?.querySelector('.core');
 let visible=true,timestamp=0,frame=0,raf=0,w=0,h=0,ratio=1,pointer={x:0,y:0},ease={x:0,y:0},drag=false,spinOffset=0,dragX=0,active='',previous=0;
@@ -69,9 +68,8 @@ if(hero&&canvas){new ResizeObserver(resize).observe(hero);new IntersectionObserv
  nodes.forEach(n=>{n.addEventListener('pointerenter',()=>active=n.dataset.graph);n.addEventListener('pointerleave',()=>active='');n.addEventListener('focus',()=>active=n.dataset.graph);n.addEventListener('blur',()=>active='');if(n.dataset.provider)n.addEventListener('click',()=>{el('category').value=n.dataset.provider;doc.querySelector('[data-view="directory"]').click()})});
  resize();start();
 }
-function syncMotion(){root.dataset.motion=enabled?'on':'off';button?.setAttribute('aria-pressed',String(enabled));if(label)label.textContent=enabled?'Motion on':'Motion paused';if(enabled){start();scanReveal()}else {stop();doc.querySelectorAll('.motion-await').forEach(n=>n.classList.remove('motion-await'));paint()}}
-button?.addEventListener('click',()=>{enabled=!enabled;explicit=true;try{localStorage.setItem('rr-motion',enabled?'on':'off')}catch{}syncMotion()});
-motionPref.addEventListener('change',e=>{if(!explicit){enabled=!e.matches;syncMotion()}});
+function syncMotion(){root.dataset.motion=enabled?'on':'off';if(enabled){start();scanReveal()}else {stop();doc.querySelectorAll('.motion-await').forEach(n=>n.classList.remove('motion-await'));paint()}}
+motionPref.addEventListener('change',e=>{enabled=!e.matches;syncMotion()});
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop();else start()});
 const revealObs=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.remove('motion-await');if(enabled)entry.target.classList.add('motion-enter');revealObs.unobserve(entry.target)}}},{threshold:.05,rootMargin:'0px 0px 18px 0px'});
 function scanReveal(){for(const n of doc.querySelectorAll('.view:not([hidden]) .motion-stagger > *, .view:not([hidden]) .section-heading, .view:not([hidden]) .network-mode, .view:not([hidden]) .setup-banner, .view:not([hidden]) .panel, .view:not([hidden]) .page-heading, .view:not([hidden]) .journey-hub, .view:not([hidden]) .atlas-hero, .view:not([hidden]) .resource, .view:not([hidden]) .journey-step')){if(n.classList.contains('motion-reveal'))continue;n.classList.add('motion-reveal');if(enabled&&n.getBoundingClientRect().top>innerHeight){n.classList.add('motion-await');revealObs.observe(n)}else if(enabled)n.classList.add('motion-enter')}}

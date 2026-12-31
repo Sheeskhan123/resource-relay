@@ -2,7 +2,7 @@
 
 **[Open the website](https://sheeskhan123.github.io/resource-relay/)** · [Download full source archive](https://github.com/Sheeskhan123/resource-relay/raw/main/ResourceRelay-Public-Source.zip)
 
-Built for the Open Agentic Web Challenge. ResourceRelay v4.2 contains twelve working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
+Built for the Open Agentic Web Challenge. ResourceRelay v4.2 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
 
 The GitHub Pages workflow extracts the `site/` directory from the source archive. This release is configured for distinct manifest paths on the same GitHub Pages origin. Public HTTPS availability, provider inference and the official Stage 1 conformance check must be verified after deployment. Local root and staged subpath integration tests used scripted model responses, never real provider calls.
 
@@ -38,11 +38,11 @@ If separate peer hosts are not available, omit peer base variables to generate H
 `npm test` covers four network validations, exact totals, ranking, accessibility, invalid IDs, invalid input and three peer catalog searches. `python tests/browser-test.py` requires Playwright and a working Chromium binary and starts from the already running local servers. `tests/live-runtime-test.py` tests the actual reference runtime with a fully intercepted synthetic model response (no provider traffic and no claim of real inference).
 
 ## v2 motion design
-The original agent data, planner, local storage, and peer runtime were preserved. A rotating perspective-projected 3D wire globe, moving data particles, clickable floating resource cards, animated gradient, counters, scroll reveals, responsive tilt, timeline entry and constraint-solver progress bars run natively in the browser with no external libraries. Motion pauses when the page is hidden, the graph is offscreen, or the visitor switches Motion off. The system's reduced-motion preference is honored unless the visitor opts in. The canvas is a **network illustration**, not a record of live agent traffic. The local progress animation visualizes the deterministic solver's actual results; never describe it as a real model call.
+The original agent data, planner, local storage, and peer runtime were preserved. A rotating perspective-projected 3D wire globe, moving data particles, clickable floating resource cards, animated gradient, counters, scroll reveals, responsive tilt, timeline entry and constraint-solver progress bars run natively in the browser with no external libraries. Motion pauses when the page is hidden, the graph is offscreen, or the device requests reduced motion. The canvas is a **network illustration**, not a record of live agent traffic. The local progress animation visualizes the deterministic solver's actual results; never describe it as a real model call.
 
 The first page has an **Ask AI** button and the official runtime's chat and key fields carry `data-agent-check` marks to improve judge accessibility. `npm run build` preserves these marks. The official conformance checker could not run on the cloud machine due to a Node OS networking permission error; it still must be run on a supported computer and final HTTPS site. Local cross-origin browser scripted tests are not the official Stage 1 gate or live model test.
 
-Generate the offline animation preview with `node tools/preview.mjs` and open the generated HTML in Chrome. `python tests/motion-test.py` checks changing actual canvas pixels and node transforms, motion pause/resume, mobile fit, reduced motion, scroll reveals, local planning, clickable provider cards, and no remote requests.
+Generate the offline animation preview with `node tools/preview.mjs` and open the generated HTML in Chrome. `python tests/motion-test.py` checks changing actual canvas pixels and node transforms, device preference changes, mobile fit, reduced motion, scroll reveals, local planning, clickable provider cards, and no remote requests.
 
 ## v3 Command Center
 - 10 functional workspaces and a 24-resource catalog (15 explicitly illustrative campus resources, 9 public learning resources).
@@ -60,8 +60,8 @@ Generate the offline animation preview with `node tools/preview.mjs` and open th
 - Evidence Studio validates manually selected IDs against seven independent rules (known IDs, unique 1–3, distinct categories, topic, accessibility, total budget, total time), provides valid/failing examples and downloadable verification JSON.
 - A sanitized browser ledger records only actual completed runtime span categories, allowed status labels and rounded durations for the most recent 500 events. No raw errors, prompt, provider URL, request/response, IDs, user context or key is exported. It does not certify model provenance or answer correctness. Empty offline ledger stays honestly empty.
 - `website_inspect_candidate` and `website_opportunity_atlas` add two real read-only actions to the feasibility agent and bridge contract. The local snapshot simulation is specifically labeled separate from live partner availability.
-- Animated native-CSS perspective tile illustration, sweeping highlight, staggered interactive scenario matrix and verification ring/check receipts. Existing rotating interactive network globe and motion system are preserved; reduced motion and global toggle apply to the new UI.
-- `node tools/preview.mjs` builds `../ResourceRelay-V4.1-Intelligence-Studio.html` as a local/offline review file, not a live submitted site. The standalone preview intentionally excludes live AI; the published source bundle includes the reference runtime.
+- Animated native-CSS perspective tile illustration, sweeping highlight, staggered interactive scenario matrix and verification ring/check receipts. Existing rotating interactive network globe and motion system are preserved; the device reduced-motion preference applies to the new UI.
+- `node tools/preview.mjs` builds `../ResourceRelay-V4.2-Kinetic-Studio.html` as a local/offline review file, not a live submitted site. The standalone preview intentionally excludes live AI; the published source bundle includes the reference runtime.
 - `npm test` includes 39 regression tests; `python tests/v4-browser-test.py` checks v4 desktop/mobile interactions, real motion transforms, exports, pre-existing no-network offline guarantees, and reduced-motion behavior. `python tests/live-runtime-test.py` runs actual local browser runtime interoperability and new read-only actions with synthetically scripted provider output intercepted by Playwright; no real provider call, credential, or organizer conformance claim. Run server and test from same environment.
 
 ## V4.1 — verified defect fixes
@@ -78,7 +78,12 @@ Provider model catalog discovery now has a six-second deadline and visible check
 
 
 ## V4.2 Kinetic Intelligence Studio
-- Public-facing motion and layout refresh: luminous orbit paths, schematic scan sweeps, polished network nodes, scroll-triggered panels, mobile-first hero actions and four working Mission Control shortcuts. Existing twelve workspaces remain intact.
+- Public-facing motion and layout refresh: luminous orbit paths, schematic scan sweeps, polished network nodes, scroll-triggered panels, mobile-first hero actions and four working Mission Control shortcuts. Existing twelve workspaces remain intact; two additional offline tools are described below.
 - The Live Activity cards count **actual completed runtime spans** by kind and non-OK status, never infer successful inference. No request, response, key, provider URL or user text is captured by the new counters. The illustration is explicitly not live traffic.
 - Preserves the v4.1 provider connection hotfix, conformance artifacts, data and local-state schema. The local solver remains independent of credentials. No actual provider inference was made in this visual update.
-- Motion toggle and user preference remain supported; no new dependencies.
+- Animations are enabled by default without an on/off switch; the device’s reduced-motion preference is honored, including changes while the page is open. Earlier saved motion-toggle values are ignored; no new dependencies.
+
+## Student tools (additional v4.2 workspaces)
+- Learning Pathways: exact bounded subset search over the publicly linked learning catalog. Choose topic, duration, and maximum one to four blocks; rank by breadth or time, show a stable timed sequence and export Markdown. Suggested study blocks do not guarantee course completion.
+- Campus Request Desk: choose one to three illustrative campus resources or import the current resource plan, provide optional date/budget/access needs, generate an editable inquiry explicitly requesting actual confirmation, copy or download locally. No contact or booking occurs.
+- Motion control is removed; animations follow the device accessibility preference and ignore obsolete saved toggle state.
