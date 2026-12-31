@@ -1,8 +1,8 @@
-# ResourceRelay v4.1 — Intelligence Studio
+# ResourceRelay v4.2 — Kinetic Intelligence Studio
 
 **[Open the website](https://sheeskhan123.github.io/resource-relay/)** · [Download full source archive](https://github.com/Sheeskhan123/resource-relay/raw/main/ResourceRelay-Public-Source.zip)
 
-Built for the Open Agentic Web Challenge. ResourceRelay v4.1 contains twelve working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
+Built for the Open Agentic Web Challenge. ResourceRelay v4.2 contains twelve working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
 
 The GitHub Pages workflow extracts the `site/` directory from the source archive. This release is configured for distinct manifest paths on the same GitHub Pages origin. Public HTTPS availability, provider inference and the official Stage 1 conformance check must be verified after deployment. Local root and staged subpath integration tests used scripted model responses, never real provider calls.
 
@@ -75,3 +75,10 @@ Generate the offline animation preview with `node tools/preview.mjs` and open th
 ### Connection reliability hotfix (Dec 31, 2026)
 
 Provider model catalog discovery now has a six-second deadline and visible checking status in Save and Send. A timed-out or unavailable catalog no longer prevents trying the configured provider. A successful catalog still rejects an unavailable model, with a clear chat message. The test reproduces the original silent stall, then verifies the fix in a phone-sized browser against intercepted catalog and completion responses. No actual provider account or inference was used. See `tests/connection-preflight-test.py`.
+
+
+## V4.2 Kinetic Intelligence Studio
+- Public-facing motion and layout refresh: luminous orbit paths, schematic scan sweeps, polished network nodes, scroll-triggered panels, mobile-first hero actions and four working Mission Control shortcuts. Existing twelve workspaces remain intact.
+- The Live Activity cards count **actual completed runtime spans** by kind and non-OK status, never infer successful inference. No request, response, key, provider URL or user text is captured by the new counters. The illustration is explicitly not live traffic.
+- Preserves the v4.1 provider connection hotfix, conformance artifacts, data and local-state schema. The local solver remains independent of credentials. No actual provider inference was made in this visual update.
+- Motion toggle and user preference remain supported; no new dependencies.

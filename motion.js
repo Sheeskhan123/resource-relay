@@ -21,6 +21,13 @@ function paint(){
  const g=ctx.createRadialGradient(cx,cy,8,cx,cy,Math.min(w,h)*.52);g.addColorStop(0,'rgba(84,255,195,.25)');g.addColorStop(.36,'rgba(51,208,183,.11)');g.addColorStop(1,'rgba(13,40,44,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
  for(const s of stars){ctx.beginPath();ctx.fillStyle='rgba(166,248,228,'+(.16+.52*(.5+.5*Math.sin(clock*2+s.p)))+')';ctx.arc(s.x*w+Math.sin(clock*.25+s.p)*7,s.y*h,s.r,0,tau);ctx.fill()}
  const radius=Math.min(w,h)*.318;
+ // Luminous sweep is purely an illustration of the network topology.
+ ctx.save();ctx.translate(cx,cy);
+ for(let k=0;k<3;k++){
+   const rad=radius*(1.16+k*.21),a=clock*(k%2?-.48:.38)+k*2.3;
+   ctx.beginPath();ctx.arc(0,0,rad,a,a+Math.PI*.62);ctx.strokeStyle=['rgba(93,246,198,.60)','rgba(90,181,255,.39)','rgba(192,174,255,.28)'][k];ctx.lineWidth=k===0?2:1;ctx.stroke();
+   ctx.beginPath();ctx.arc(rad*Math.cos(a+Math.PI*.62),rad*Math.sin(a+Math.PI*.62),k===0?3.8:2.5,0,tau);ctx.fillStyle=['#c2ffe2','#91d6ff','#d3baff'][k];ctx.fill();
+ }ctx.restore();
  const project=(p)=>{const ax=p.x*Math.cos(angle)+p.z*Math.sin(angle),az=-p.x*Math.sin(angle)+p.z*Math.cos(angle),ay=p.y*Math.cos(tilt)-az*Math.sin(tilt),z=p.y*Math.sin(tilt)+az*Math.cos(tilt),scale=2.9/(2.9-z);return {x:cx+ax*radius*scale,y:cy+ay*radius*scale,z,scale}};
  // Revolving latitude and meridian paths.
  const lines=[];
@@ -67,7 +74,7 @@ button?.addEventListener('click',()=>{enabled=!enabled;explicit=true;try{localSt
 motionPref.addEventListener('change',e=>{if(!explicit){enabled=!e.matches;syncMotion()}});
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop();else start()});
 const revealObs=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.remove('motion-await');if(enabled)entry.target.classList.add('motion-enter');revealObs.unobserve(entry.target)}}},{threshold:.05,rootMargin:'0px 0px 18px 0px'});
-function scanReveal(){for(const n of doc.querySelectorAll('.view:not([hidden]) .motion-stagger > *, .view:not([hidden]) .section-heading, .view:not([hidden]) .network-mode, .view:not([hidden]) .setup-banner')){if(n.classList.contains('motion-reveal'))continue;n.classList.add('motion-reveal');if(enabled&&n.getBoundingClientRect().top>innerHeight){n.classList.add('motion-await');revealObs.observe(n)}else if(enabled)n.classList.add('motion-enter')}}
+function scanReveal(){for(const n of doc.querySelectorAll('.view:not([hidden]) .motion-stagger > *, .view:not([hidden]) .section-heading, .view:not([hidden]) .network-mode, .view:not([hidden]) .setup-banner, .view:not([hidden]) .panel, .view:not([hidden]) .page-heading, .view:not([hidden]) .journey-hub, .view:not([hidden]) .atlas-hero, .view:not([hidden]) .resource, .view:not([hidden]) .journey-step')){if(n.classList.contains('motion-reveal'))continue;n.classList.add('motion-reveal');if(enabled&&n.getBoundingClientRect().top>innerHeight){n.classList.add('motion-await');revealObs.observe(n)}else if(enabled)n.classList.add('motion-enter')}}
 function count(elm){if(!enabled||!elm)return;const num=Number(elm.textContent.trim());if(!Number.isFinite(num)||num===0)return;let s=performance.now(), token=(elm._counterToken||0)+1;elm._counterToken=token;const tick=now=>{if(elm._counterToken!==token)return;if(!enabled){elm.textContent=num;return}let p=Math.min(1,(now-s)/650);elm.textContent=Math.round(num*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);else{elm.textContent=num;elm.classList.add('count-pulse');setTimeout(()=>elm.classList.remove('count-pulse'),450)}};requestAnimationFrame(tick)}
 let solveTimer;
 function animateResults(){const execution=doc.querySelector('.execution');if(enabled)execution?.classList.add('solving');clearTimeout(solveTimer);solveTimer=setTimeout(()=>execution?.classList.remove('solving'),1600);
@@ -80,9 +87,25 @@ window.addEventListener('rr-view',()=>{scanReveal();if(!el('overview').hidden){r
 window.addEventListener('rr-saved',()=>{const n=el('overview-saved');if(n&&!el('overview').hidden)count(n)});
 let tiltBound=new WeakSet();
 function bindCards(){if(!matchMedia('(pointer:fine)').matches)return;doc.querySelectorAll('.provider,.stat,.resource,.plan').forEach(n=>{if(tiltBound.has(n))return;tiltBound.add(n);n.addEventListener('pointermove',e=>{if(!enabled)return;let r=n.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;n.style.transform='perspective(800px) rotateY('+x*10+'deg) rotateX('+(-y*9)+'deg) translateY(-3px)'});n.addEventListener('pointerleave',()=>n.style.transform='')})}
-let queued=false;new MutationObserver(m=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;bindCards()})}}).observe(doc.querySelector('main'),{childList:true,subtree:true});
+let queued=false;new MutationObserver(m=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;bindCards();scanReveal()})}}).observe(doc.querySelector('main'),{childList:true,subtree:true});
 window.addEventListener('scroll',()=>{const total=doc.documentElement.scrollHeight-innerHeight;root.style.setProperty('--scroll-progress',(total>0?Math.min(100,100*scrollY/total):0)+'%')},{passive:true});
 syncMotion();bindCards();scanReveal();if(enabled){[...doc.querySelectorAll('[data-stat]'),el('catalog-count')].forEach(count)}
+// Counts actual completed runtime spans, including unsuccessful attempts. No model result is inferred.
+let traceCounts={llm:0,peer:0,tool:0,issue:0},traceTimers=new Map();
+function onTrace({detail:t}){
+ if(!t||!['llm','remote_call','remote_fetch','tool','action','run','agent'].includes(t.kind)||t.phase!=='end')return;
+ const affected=[];
+ if(t.kind==='llm')affected.push('llm');
+ if(['remote_call','remote_fetch'].includes(t.kind))affected.push('peer');
+ if(['tool','action'].includes(t.kind))affected.push('tool');
+ if(t.status!=='ok')affected.push('issue');
+ for(const k of affected){
+  traceCounts[k]++;if(el('trace-'+k))el('trace-'+k).textContent=String(traceCounts[k]);
+  const card=doc.querySelector('[data-trace-kind="'+k+'"]');if(card&&enabled){clearTimeout(traceTimers.get(k));card.classList.remove('trace-hit');requestAnimationFrame(()=>card.classList.add('trace-hit'));traceTimers.set(k,setTimeout(()=>card.classList.remove('trace-hit'),800))}
+ }
+ const status=el('trace-state');if(status){const good=t.status==='ok';status.textContent=good?'Runtime span completed':'Runtime span not OK';status.classList.toggle('trace-warning',!good)}
+}
+window.addEventListener('relay-ready',e=>e.detail?.trace?.addEventListener('event',onTrace));
 // Read-only test state for verifying real motion rather than a screenshot.
 window.ResourceRelayMotion={get enabled(){return enabled},get frame(){return frame},get time(){return timestamp},get nodePositions(){return nodes.map(n=>n.querySelector('.node-body').style.transform)}};
 })();
