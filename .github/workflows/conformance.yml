@@ -1,0 +1,32 @@
+name: Official Open Agentic Web Stage 1 check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/conformance.yml
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Get pinned organizer checker
+        uses: actions/checkout@v6
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 5b3fb995bb17f5c5fe93adf3e60c37479986e250
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check public ResourceRelay without provider credentials
+        run: |
+          node --version
+          # Standard organizer command; Chrome sandbox stays enabled.
+          # All published site actions are read-only; no real model key supplied.
+          node conformance/check_site.mjs https://sheeskhan123.github.io/resource-relay/
