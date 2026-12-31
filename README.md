@@ -87,3 +87,6 @@ Provider model catalog discovery now has a six-second deadline and visible check
 - Learning Pathways: exact bounded subset search over the publicly linked learning catalog. Choose topic, duration, and maximum one to four blocks; rank by breadth or time, show a stable timed sequence and export Markdown. Suggested study blocks do not guarantee course completion.
 - Campus Request Desk: choose one to three illustrative campus resources or import the current resource plan, provide optional date/budget/access needs, generate an editable inquiry explicitly requesting actual confirmation, copy or download locally. No contact or booking occurs.
 - Motion control is removed; animations follow the device accessibility preference and ignore obsolete saved toggle state.
+
+## V4.3 Kinetic Topology
+Mobile-first first-screen animated resource graph, independent SVG traveling traces and orbit satellites, higher amplitude floating cards, staged text and scroll reveals. Visual paths are topology illustrations, not fabricated requests. All 14 workspaces, model setup and public network artifacts remain unchanged. Reduced-motion follows OS preference, and no visible motion toggle is included.
