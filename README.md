@@ -1,8 +1,8 @@
-# ResourceRelay v4.5 — Live AI Recovery
+# ResourceRelay v4.6 — Groq Compatibility
 
 **[Open the website](https://sheeskhan123.github.io/resource-relay/)** · [Download full source archive](https://github.com/Sheeskhan123/resource-relay/raw/main/ResourceRelay-Public-Source.zip)
 
-Built for the Open Agentic Web Challenge. ResourceRelay v4.5 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
+Built for the Open Agentic Web Challenge. ResourceRelay v4.6 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
 
 The GitHub Pages workflow extracts the `site/` directory from the source archive. This release is configured for distinct manifest paths on the same GitHub Pages origin. Public HTTPS availability, provider inference and the official Stage 1 conformance check must be verified after deployment. Local root and staged subpath integration tests used scripted model responses, never real provider calls.
 
@@ -98,3 +98,8 @@ All 13 non-overview workspaces now feature individual animated workflow illustra
 
 ### V4.5 live connection recovery
 The selected live provider and model are preserved. Explicit HTTP 502/503/504 responses before a stream starts receive at most two bounded retries, respecting short Retry-After hints and the existing 90-second whole-turn deadline; long Retry-After hints and 400/401/403/404/429 responses stop without automatic retries. The chat reports recovery progress, preserves an unsent retryable prompt after a failed turn, and rejects empty or provider-error streams instead of claiming a live answer. No provider keys, automatic model switching or paid proxy are included. A compatible authorized provider and working upstream inference are still needed. 
+
+### V4.6 Groq connection compatibility
+Groq's OpenAI-compatible API documents `messages[].name` as unsupported. The Groq transport now omits this property while retaining tool-call IDs, tool results and internal trace names. Groq requests use a 1,024 completion-token ceiling and low reasoning effort on supported Qwen 3.8 and GPT-OSS models to reduce output pressure on the free-tier token rate limit. The app does not change the selected model, remove tool schemas, retry HTTP 429, bypass quota, or provide a fabricated local answer. An incomplete output is explicitly reported. Public HTTPS Groq preflight allowed the site origin and authorization/content-type headers; an unauthenticated model catalog returned 401, as expected. Real inference requires the user's valid key and enough provider quota.
+
+Groq setup: paste the key privately first (the form detects Groq and fills its default); open Advanced settings, choose your listed model, then click Save and start. Confirm that the In use line shows the intended model after reload. Send “Hello. Please reply in one short sentence.” as your first test. A complete student-resource workflow can require many separate model requests (the controlled exhaustive regression generated 18, using test responses only). A free-tier account may exceed its per-minute request or token allowance; wait for the provider quota reset rather than repeatedly retrying.
