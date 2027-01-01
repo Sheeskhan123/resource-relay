@@ -138,3 +138,9 @@ html[data-motion="off"] .motion-enter,html[data-motion="off"] .motion-await{opac
 @media(max-width:680px){.feature-motion{min-height:134px;grid-template-columns:1fr;gap:6px;padding:12px 15px;margin:0 0 17px;border-radius:15px}.fm-copy{gap:10px}.fm-copy small{font-size:8px}.fm-copy strong{font-size:18px;margin-top:3px}.fm-copy p{font-size:10px;margin-top:3px}.fm-emblem{height:38px;width:38px;font-size:23px;border-radius:11px}.fm-scene{height:65px;min-height:0;max-height:70px;width:100%}.module-flow{stroke-width:5.5}}
 html[data-motion="off"] .feature-motion,html[data-motion="off"] .feature-motion *,html[data-motion="off"] .result-arrive,html[data-motion="off"] .result-value,html[data-motion="off"] .result-update{animation:none!important;transform:none;opacity:1}
 @media(prefers-reduced-motion:reduce){.feature-motion,.feature-motion *, .result-arrive,.result-value,.result-update,.feature-interact{animation:none!important;transform:none;opacity:1}}
+
+/* Optional one-request live helpers, separate from the agentic studio. */
+.quick-live-panel{margin-top:16px;padding:16px;border:1px solid var(--border,#b8d7d0);border-radius:16px}
+.quick-live-panel h3{margin:4px 0 8px}
+.quick-live-panel p{margin:8px 0;overflow-wrap:anywhere}
+#quick-explain-result{white-space:pre-wrap;overflow-wrap:anywhere}
