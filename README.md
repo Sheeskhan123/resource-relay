@@ -1,8 +1,8 @@
-# ResourceRelay v4.4 — Kinetic Feature Studio
+# ResourceRelay v4.5 — Live AI Recovery
 
 **[Open the website](https://sheeskhan123.github.io/resource-relay/)** · [Download full source archive](https://github.com/Sheeskhan123/resource-relay/raw/main/ResourceRelay-Public-Source.zip)
 
-Built for the Open Agentic Web Challenge. ResourceRelay v4.4 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
+Built for the Open Agentic Web Challenge. ResourceRelay v4.5 contains fourteen working workspaces, an animated decision-intelligence atlas, evidence validation, multi-agent resource search, and accessible constraint-based planning. The optional real AI studio needs a compatible visitor-selected provider credential; the local planner is free and does not use a model.
 
 The GitHub Pages workflow extracts the `site/` directory from the source archive. This release is configured for distinct manifest paths on the same GitHub Pages origin. Public HTTPS availability, provider inference and the official Stage 1 conformance check must be verified after deployment. Local root and staged subpath integration tests used scripted model responses, never real provider calls.
 
@@ -95,3 +95,6 @@ Versioned stylesheet and motion script URLs avoid stale cached visual assets aft
 
 ## V4.4 Feature Motion
 All 13 non-overview workspaces now feature individual animated workflow illustrations (clearly labeled, not live agent claims), paired with genuine result-change transitions, plan and timeline cards, comparison/atlas cells, evidence receipts, directory filters, learning pathway blocks, inquiry drafts and live trace counters. The original overview keeps its kinetic network visualization. Animations are mobile-first and use the OS reduced-motion preference, without a visible toggle. Existing data, tools, provider configuration and network artifacts remain unmodified.
+
+### V4.5 live connection recovery
+The selected live provider and model are preserved. Explicit HTTP 502/503/504 responses before a stream starts receive at most two bounded retries, respecting short Retry-After hints and the existing 90-second whole-turn deadline; long Retry-After hints and 400/401/403/404/429 responses stop without automatic retries. The chat reports recovery progress, preserves an unsent retryable prompt after a failed turn, and rejects empty or provider-error streams instead of claiming a live answer. No provider keys, automatic model switching or paid proxy are included. A compatible authorized provider and working upstream inference are still needed. 
